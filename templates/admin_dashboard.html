@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="page-title">Admin Dashboard</div>
+<p class="page-sub">Thesaurus Platform — Book Bank Management</p>
+
+<div class="stats-grid">
+  <div class="stat-card"><div class="stat-value">{{ stats.total_books }}</div><div class="stat-label">Total Books</div></div>
+  <div class="stat-card"><div class="stat-value">{{ stats.active_issues }}</div><div class="stat-label">Active Borrows</div></div>
+  <div class="stat-card"><div class="stat-value">{{ stats.total_students }}</div><div class="stat-label">Students</div></div>
+  <div class="stat-card"><div class="stat-value">${{ "%.2f"|format(stats.unpaid_fines) }}</div><div class="stat-label">Unpaid Fines</div></div>
+</div>
+
+<!-- Books Section -->
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+    <div class="card-title" style="margin-bottom:0;">Books Catalog</div>
+    <a href="/admin/books/add" class="btn btn-primary btn-sm">+ Add Book</a>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Title</th><th>Author</th><th>Category</th><th>Edition</th><th>Copies</th><th>Available</th><th>Action</th></tr></thead>
+      <tbody>
+      {% for book in books %}
+      <tr>
+        <td>{{ book.title }}</td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.category or '—' }}</td>
+        <td>{{ book.edition or '—' }}</td>
+        <td>{{ book.total_copies }}</td>
+        <td>
+          {% if book.available_copies > 0 %}
+            <span class="badge badge-green">{{ book.available_copies }}</span>
+          {% else %}
+            <span class="badge badge-red">0</span>
+          {% endif %}
+        </td>
+        <td>
+          <form method="POST" action="/admin/books/delete/{{ book.book_id }}" style="display:inline" onsubmit="return confirm('Remove this book?')">
+            <button class="btn btn-danger btn-sm">Remove</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Active Issues -->
+<div class="card">
+  <div class="card-title">Active Borrows</div>
+  {% if active_issues %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Student</th><th>Book</th><th>Issue Date</th><th>Due Date</th><th>Action</th></tr></thead>
+      <tbody>
+      {% for i in active_issues %}
+      <tr>
+        <td>{{ i.student_name }}<br><span style="color:var(--text-muted);font-size:0.8rem">{{ i.email }}</span></td>
+        <td>{{ i.title }}</td>
+        <td>{{ i.issue_date }}</td>
+        <td>
+          {{ i.due_date }}
+          {% if i.due_date < now|default('') %}<span class="badge badge-red" style="margin-left:4px">Overdue</span>{% endif %}
+        </td>
+        <td>
+          <form method="POST" action="/admin/return/{{ i.issue_id }}">
+            <button class="btn btn-ghost btn-sm">Accept Return</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty">No active borrows</div>
+  {% endif %}
+</div>
+
+<!-- Fines -->
+<div class="card">
+  <div class="card-title">Fines</div>
+  {% if fines %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Student</th><th>Book</th><th>Days Late</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody>
+      {% for f in fines %}
+      <tr>
+        <td>{{ f.student_name }}</td>
+        <td>{{ f.book_title }}</td>
+        <td>{{ f.days_late }}</td>
+        <td>${{ "%.2f"|format(f.amount) }}</td>
+        <td>
+          {% if f.paid %}<span class="badge badge-green">Paid</span>
+          {% else %}<span class="badge badge-red">Unpaid</span>{% endif %}
+        </td>
+        <td>
+          {% if not f.paid %}
+          <form method="POST" action="/admin/fines/pay/{{ f.fine_id }}">
+            <button class="btn btn-ghost btn-sm">Mark Paid</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty">No fines recorded</div>
+  {% endif %}
+</div>
+
+<!-- Students -->
+<div class="card">
+  <div class="card-title">Registered Students</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Name</th><th>Department</th><th>Year</th><th>Email</th><th>Phone</th></tr></thead>
+      <tbody>
+      {% for s in students %}
+      <tr>
+        <td>{{ s.name }}</td>
+        <td>{{ s.department }}</td>
+        <td>Year {{ s.year }}</td>
+        <td>{{ s.email }}</td>
+        <td>{{ s.phone or '—' }}</td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

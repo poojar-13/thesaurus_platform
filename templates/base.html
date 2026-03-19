@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Thesaurus Platform{% endblock %}</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0e0c;
+  --surface: #1a1916;
+  --surface2: #242220;
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --text: #e8e4dc;
+  --text-muted: #8a8680;
+  --danger: #c0392b;
+  --success: #27ae60;
+  --border: #2e2c28;
+  --radius: 10px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--text); font-family:'DM Sans',sans-serif; min-height:100vh; }
+
+/* NAV */
+nav { background:var(--surface); border-bottom:1px solid var(--border); padding:0 2rem; display:flex; align-items:center; justify-content:space-between; height:60px; position:sticky; top:0; z-index:100; }
+.nav-brand { font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--gold); letter-spacing:0.02em; text-decoration:none; }
+.nav-links { display:flex; gap:0.5rem; align-items:center; }
+.nav-links a { color:var(--text-muted); text-decoration:none; padding:0.4rem 0.9rem; border-radius:6px; font-size:0.9rem; transition:all 0.2s; }
+.nav-links a:hover { color:var(--text); background:var(--surface2); }
+.nav-links .btn-gold { background:var(--gold); color:#0f0e0c; font-weight:500; }
+.nav-links .btn-gold:hover { background:var(--gold-light); }
+
+/* LAYOUT */
+.container { max-width:1100px; margin:0 auto; padding:2rem 1.5rem; }
+.page-title { font-family:'Playfair Display',serif; font-size:2rem; color:var(--gold); margin-bottom:0.3rem; }
+.page-sub { color:var(--text-muted); font-size:0.95rem; margin-bottom:2rem; }
+
+/* CARDS */
+.card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; margin-bottom:1rem; }
+.card-title { font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--gold); margin-bottom:1rem; }
+
+/* STATS */
+.stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1rem; margin-bottom:2rem; }
+.stat-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1.2rem 1.5rem; }
+.stat-value { font-family:'Playfair Display',serif; font-size:2rem; color:var(--gold); }
+.stat-label { color:var(--text-muted); font-size:0.85rem; margin-top:0.2rem; }
+
+/* TABLE */
+.table-wrap { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-size:0.9rem; }
+th { text-align:left; padding:0.7rem 1rem; color:var(--text-muted); font-weight:500; border-bottom:1px solid var(--border); font-size:0.8rem; text-transform:uppercase; letter-spacing:0.05em; }
+td { padding:0.8rem 1rem; border-bottom:1px solid var(--border); color:var(--text); }
+tr:last-child td { border-bottom:none; }
+tr:hover td { background:var(--surface2); }
+
+/* BADGES */
+.badge { display:inline-block; padding:0.2rem 0.6rem; border-radius:20px; font-size:0.75rem; font-weight:500; }
+.badge-green { background:#1a3d2b; color:#4ade80; }
+.badge-red { background:#3d1a1a; color:#f87171; }
+.badge-gold { background:#3d2e0e; color:var(--gold); }
+.badge-gray { background:var(--surface2); color:var(--text-muted); }
+
+/* FORMS */
+.form-group { margin-bottom:1.2rem; }
+label { display:block; font-size:0.85rem; color:var(--text-muted); margin-bottom:0.4rem; }
+input, select, textarea { width:100%; padding:0.7rem 1rem; background:var(--surface2); border:1px solid var(--border); border-radius:8px; color:var(--text); font-family:'DM Sans',sans-serif; font-size:0.95rem; transition:border 0.2s; }
+input:focus, select:focus { outline:none; border-color:var(--gold); }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+
+/* BUTTONS */
+.btn { display:inline-block; padding:0.55rem 1.2rem; border-radius:8px; border:none; cursor:pointer; font-family:'DM Sans',sans-serif; font-size:0.9rem; font-weight:500; text-decoration:none; transition:all 0.2s; }
+.btn-primary { background:var(--gold); color:#0f0e0c; }
+.btn-primary:hover { background:var(--gold-light); }
+.btn-danger { background:#3d1a1a; color:#f87171; border:1px solid #5a2020; }
+.btn-danger:hover { background:#5a2020; }
+.btn-ghost { background:transparent; color:var(--text-muted); border:1px solid var(--border); }
+.btn-ghost:hover { color:var(--text); border-color:var(--text-muted); }
+.btn-sm { padding:0.35rem 0.8rem; font-size:0.8rem; }
+
+/* ALERTS */
+.alert { padding:0.8rem 1.2rem; border-radius:8px; margin-bottom:1rem; font-size:0.9rem; }
+.alert-success { background:#1a3d2b; color:#4ade80; border:1px solid #2d6b45; }
+.alert-error { background:#3d1a1a; color:#f87171; border:1px solid #6b2d2d; }
+
+/* TABS */
+.tabs { display:flex; gap:0.3rem; border-bottom:1px solid var(--border); margin-bottom:1.5rem; }
+.tab { padding:0.6rem 1.2rem; color:var(--text-muted); cursor:pointer; border-bottom:2px solid transparent; font-size:0.9rem; transition:all 0.2s; }
+.tab.active { color:var(--gold); border-bottom-color:var(--gold); }
+
+/* SEARCH */
+.search-bar { display:flex; gap:0.8rem; margin-bottom:1.5rem; }
+.search-bar input { flex:1; }
+
+/* HERO */
+.hero { text-align:center; padding:5rem 2rem; }
+.hero h1 { font-family:'Playfair Display',serif; font-size:3.5rem; color:var(--gold); line-height:1.2; margin-bottom:1rem; }
+.hero p { color:var(--text-muted); font-size:1.1rem; margin-bottom:2.5rem; max-width:480px; margin-left:auto; margin-right:auto; }
+.hero-btns { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+.divider { height:1px; background:var(--border); margin:1.5rem 0; }
+.empty { text-align:center; padding:3rem; color:var(--text-muted); }
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-brand" href="/">📚 Thesaurus</a>
+  <div class="nav-links">
+    {% if session.get('student_id') %}
+      <a href="/student/books">Browse Books</a>
+      <a href="/student/dashboard">My Books</a>
+      <span style="color:var(--text-muted);font-size:0.85rem">{{ session.student_name }}</span>
+      <a href="/student/logout" class="btn-gold">Logout</a>
+    {% elif session.get('admin_id') %}
+      <a href="/admin/dashboard">Dashboard</a>
+      <a href="/admin/reports">Reports</a>
+      <span style="color:var(--text-muted);font-size:0.85rem">Admin</span>
+      <a href="/admin/logout" class="btn-gold">Logout</a>
+    {% else %}
+      <a href="/student/login">Student Login</a>
+      <a href="/admin/login" class="btn-gold">Staff Login</a>
+    {% endif %}
+  </div>
+</nav>
+
+<div class="container">
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for cat, msg in messages %}
+    <div class="alert alert-{{ cat }}">{{ msg }}</div>
+  {% endfor %}
+{% endwith %}
+{% block content %}{% endblock %}
+</div>
+</body>
+</html>

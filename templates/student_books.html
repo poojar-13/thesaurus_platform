@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Browse Books{% endblock %}
+{% block content %}
+<div class="page-title">Book Catalog</div>
+<p class="page-sub">Search and borrow books from our collection</p>
+
+<form class="search-bar" method="GET">
+  <input name="q" value="{{ query }}" placeholder="Search by title, author or category...">
+  <button class="btn btn-primary">Search</button>
+  {% if query %}<a href="/student/books" class="btn btn-ghost">Clear</a>{% endif %}
+</form>
+
+{% if books %}
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;">
+  {% for book in books %}
+  <div class="card" style="margin-bottom:0;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.8rem;">
+      <div>
+        <div style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--text);margin-bottom:0.2rem;">{{ book.title }}</div>
+        <div style="color:var(--text-muted);font-size:0.85rem;">{{ book.author }}</div>
+      </div>
+      {% if book.available_copies > 0 %}
+        <span class="badge badge-green">Available</span>
+      {% else %}
+        <span class="badge badge-red">Unavailable</span>
+      {% endif %}
+    </div>
+    <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:1rem;">
+      {{ book.category }} · {{ book.edition }} · {{ book.available_copies }}/{{ book.total_copies }} copies
+    </div>
+    {% if book.available_copies > 0 %}
+    <form method="POST" action="/student/borrow/{{ book.book_id }}">
+      <button class="btn btn-primary btn-sm" style="width:100%">Borrow</button>
+    </form>
+    {% else %}
+    <button class="btn btn-ghost btn-sm" style="width:100%;cursor:not-allowed;opacity:0.5" disabled>Unavailable</button>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty">No books found{% if query %} for "{{ query }}"{% endif %}.</div>
+{% endif %}
+{% endblock %}

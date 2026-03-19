@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<div class="page-title">Reports</div>
+<p class="page-sub">System-generated reports for the Thesaurus Platform</p>
+
+<div class="card">
+  <div class="card-title">Currently Issued Books ({{ issued|length }})</div>
+  {% if issued %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Student</th><th>Book</th><th>Issue Date</th><th>Due Date</th></tr></thead>
+      <tbody>
+      {% for i in issued %}
+      <tr>
+        <td>{{ i.student_name }}</td>
+        <td>{{ i.title }}</td>
+        <td>{{ i.issue_date }}</td>
+        <td>{{ i.due_date }}</td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}<div class="empty">No books currently issued</div>{% endif %}
+</div>
+
+<div class="card">
+  <div class="card-title">Returned Books ({{ returned|length }})</div>
+  {% if returned %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Student</th><th>Book</th><th>Issue Date</th><th>Return Date</th><th>Fine</th></tr></thead>
+      <tbody>
+      {% for i in returned %}
+      <tr>
+        <td>{{ i.student_name }}</td>
+        <td>{{ i.title }}</td>
+        <td>{{ i.issue_date }}</td>
+        <td>{{ i.return_date }}</td>
+        <td>{% if i.fine_amount %}${{ "%.2f"|format(i.fine_amount) }}{% else %}—{% endif %}</td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}<div class="empty">No returned books yet</div>{% endif %}
+</div>
+
+<div class="card">
+  <div class="card-title">Fine Collection Report</div>
+  {% if fines %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Student</th><th>Book</th><th>Days Late</th><th>Amount</th><th>Status</th></tr></thead>
+      <tbody>
+      {% for f in fines %}
+      <tr>
+        <td>{{ f.student_name }}</td>
+        <td>{{ f.book_title }}</td>
+        <td>{{ f.days_late }}</td>
+        <td>${{ "%.2f"|format(f.amount) }}</td>
+        <td>{% if f.paid %}<span class="badge badge-green">Paid</span>{% else %}<span class="badge badge-red">Unpaid</span>{% endif %}</td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}<div class="empty">No fines recorded</div>{% endif %}
+</div>
+{% endblock %}

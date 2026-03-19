@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Add Book{% endblock %}
+{% block content %}
+<div style="max-width:560px;margin:2rem auto;">
+  <a href="/admin/dashboard" class="btn btn-ghost btn-sm" style="margin-bottom:1.5rem;display:inline-block">← Back</a>
+  <div class="card">
+    <div class="card-title">Add New Book</div>
+    <form method="POST">
+      <div class="form-row">
+        <div class="form-group"><label>Title</label><input name="title" required></div>
+        <div class="form-group"><label>Author</label><input name="author" required></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Publisher</label><input name="publisher"></div>
+        <div class="form-group"><label>Category</label><input name="category"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Edition</label><input name="edition"></div>
+        <div class="form-group"><label>Total Copies</label><input name="total_copies" type="number" min="1" value="1" required></div>
+      </div>
+      <button class="btn btn-primary" style="width:100%">Add Book</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
